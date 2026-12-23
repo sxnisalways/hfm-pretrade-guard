@@ -169,3 +169,65 @@ export interface BlindPromptInput {
   thbPerUsd: number;
   hud: HudNumbers;
 }
+
+export interface UrlPrefillResult {
+  hasAnyParam: boolean;
+  overridesSnapshotFields: boolean;
+  accountMode?: AccountMode;
+  instrumentId?: InstrumentId;
+  equity?: number;
+  fx?: number;
+  risk?: number;
+  atr?: number;
+  sl?: number;
+  tp?: number;
+  spread?: number;
+  g1?: boolean;
+  g2?: boolean;
+  g3?: boolean;
+  corr?: boolean;
+  hud: Partial<HudNumbers>;
+}
+
+export interface SheetSyncConfig {
+  webAppUrl: string;
+  token: string;
+}
+
+export interface SyncSnapshot {
+  accountMode?: AccountMode;
+  instrumentId?: InstrumentId;
+  equity?: number;
+  fx?: number;
+  risk?: number;
+  atr?: number;
+  sl?: number;
+  tp?: number;
+  spread?: number;
+  hud?: Partial<HudNumbers>;
+  updatedAt?: string;
+}
+
+export interface JournalSummary {
+  dailyR: number;
+  weeklyR: number;
+  closedCount: number;
+}
+
+export interface SheetPullResponse {
+  ok: boolean;
+  error?: string;
+  circuitBreaker?: CircuitBreakerState;
+  latestSnapshot?: SyncSnapshot;
+  journalSummary?: JournalSummary;
+  updatedAt?: string;
+}
+
+export interface SheetPushResponse {
+  ok: boolean;
+  error?: string;
+  updatedAt?: string;
+}
+
+export type SheetSyncStatus = 'idle' | 'pulling' | 'pushing' | 'synced' | 'error';
+

@@ -7,6 +7,8 @@
 - **Hard-Fail Veto Engine (`src/lib/vetoEngine.ts`):** บังคับผ่านครบทั้ง 5 ด่านก่อนขึ้นแบนเนอร์สีเขียว `PASSED — พร้อมส่งให้ Gemini ตรวจรอบสุดท้าย`
 - **Circuit Breaker (`src/lib/circuitBreaker.ts`):** บันทึก Daily R / Weekly R ใน `localStorage` พร้อมแจ้งเตือนที่ `-2R` และสั่ง Veto อัตโนมัติที่ Daily `≤ -3R` หรือ Weekly `≤ -5R`
 - **Blind Prompt Generator (`src/lib/promptGenerator.ts`):** สร้างข้อความที่เป็นกลาง 100% ปราศจากประโยคชี้นำทิศทาง พร้อม Fallback คัดลอกสำหรับ iPad Safari
+- **URL Query Pre-Fill (`src/lib/urlParams.ts`):** รองรับการส่งพารามิเตอร์ผ่านลิงก์ เช่น `?mode=demo&symbol=XAUUSD&sl=18.95&tp=37.90&g1=1&g2=1&g3=1` พร้อมการตรวจสอบ/clamp ค่า (`risk` ∈ `[0.5, 5.0]`) และป้ายแจ้งเตือน `โหลดค่าจากลิงก์ Gemini แล้ว`
+- **Google Sheets Apps Script 2-Way Sync (`src/lib/sheetSync.ts`):** เก็บ Web App URL และ Token ไว้ใน `localStorage` (`hfm_pretrade_guard_sync_config_v1`) เท่านั้น ใช้ `POST` header `text/plain;charset=utf-8` เพื่อรองรับ CORS บน iPad Safari และทำงานแบบออฟไลน์ได้ 100% หากไม่ได้ตั้งค่าหรือเครือข่ายขัดข้อง
 
 ## ข้อกำหนดสินค้าและสูตรคำนวณ
 
@@ -17,6 +19,10 @@
 - `Nominal R:R (R_nom) = TP_Distance / SL_Distance`
 - `Effective R:R (R_eff) = (R_nom - s) / (1 + s)`
 - `Breakeven Win Rate (WR_BE) = (1 + s) / (1 + R_nom)`
+
+## พารามิเตอร์ URL Query Pre-Fill
+
+รองรับ: `mode` (`cent` | `demo`), `symbol` (`XAUUSD`/`XAUUSDc` | `EURUSD`/`EURUSDc`), `equity`, `fx`, `risk` (`0.5–5.0`), `atr`, `sl`, `tp`, `spread`, `g1`, `g2`, `g3`, `corr` (`1`/`true` | `0`/`false`), และ HUD (`close`, `ema21`, `ema100`, `rsi14`, `swingH`, `swingL`)
 
 ## คำสั่งพัฒนาและตรวจสอบ
 
