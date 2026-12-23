@@ -1,0 +1,19 @@
+{
+  "name": "HFM Cent Pre-Trade Guard",
+  "short_name": "HFM Guard",
+  "description": "ระบบคำนวณความเสี่ยง Hard-Fail Veto Engine และสร้าง Blind Prompt สำหรับ HFM Cent และ Demo Premium MT5",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230B0F19'/%3E%3Cpath d='M96 26L40 50v44c0 37.2 23.8 71.7 56 82 32.2-10.3 56-44.8 56-82V50L96 26z' fill='%2310B981' fill-opacity='0.18' stroke='%2310B981' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M72 96l17 17 34-36' fill='none' stroke='%2334D399' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
